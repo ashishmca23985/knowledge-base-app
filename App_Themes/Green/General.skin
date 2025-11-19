@@ -1,0 +1,55 @@
+<%@ Register TagPrefix="telerik" Namespace="Telerik.Web.UI" Assembly="Telerik.Web.UI" %>
+
+<%-- TextBox Theme --%>
+<asp:TextBox runat="server" Skin="Telerik" />
+
+<%-- DropDown Theme --%>
+<asp:DropDownList runat="server" Skin="Telerik"/>
+<asp:ListBox runat="server" Skin="Telerik"/>
+
+<%-- Label Theme --%>
+
+<%-- Button Theme --%>
+<asp:Button runat="server" Skin="Telerik" />
+
+<%-- Gridview Theme --%>
+<asp:GridView runat="server" BorderStyle="Outset" BorderWidth="1px" 
+    Font-Bold="False" Font-Size="8pt" Skin="Telerik">
+    <RowStyle ForeColor="Black" CssClass="gridItem" HorizontalAlign="left" VerticalAlign="Middle" />
+    <EditRowStyle Wrap="True" />
+    <AlternatingRowStyle CssClass="gridAlternateItem" BorderWidth="1px" />
+    <SelectedRowStyle CssClass="gridSelectedItem" />
+    <FooterStyle BackColor="#FF8080" />
+</asp:GridView>
+
+<%-- Menu Theme --%>
+<asp:Menu runat="server" BackColor="Transparent" Font-Bold="True" DynamicHorizontalOffset="2"  
+    Orientation="Horizontal" StaticSubMenuIndent="5px" Width="70%"
+    StaticPopOutImageUrl="~/images/pixel.gif" Skin="Telerik">    
+    <StaticMenuItemStyle ForeColor="darkblue" HorizontalPadding="2px" VerticalPadding="2px" />
+    <DynamicHoverStyle BackColor="MistyRose" ForeColor="Blue" />
+    <DynamicMenuStyle BackColor="#A7CFFF" />
+    <DynamicMenuItemStyle HorizontalPadding="4px" VerticalPadding="4px" />
+    <StaticHoverStyle ForeColor="White" />
+</asp:Menu>
+
+<%-- Telerik Controls --%>
+<telerik:RadMenu runat="server" EnableOverlay="true" Skin="Telerik"></telerik:RadMenu>
+<telerik:RadContextMenu Skin="Telerik" runat="server"></telerik:RadContextMenu>
+<telerik:RadToolBar Skin="WebBlue" runat="server"></telerik:RadToolBar>
+<telerik:RadUpload runat="server" Skin="Telerik"></telerik:RadUpload>
+<telerik:RadSplitter runat="server" runat="server" Skin="Telerik"></telerik:RadSplitter>
+<telerik:RadTabStrip runat="server" Skin="Telerik"></telerik:RadTabStrip>
+<telerik:RadGrid runat="server" Skin="Telerik">
+<SortingSettings SortedBackColor="#FFFFCC" SortedAscToolTip="Sort ASC" SortedDescToolTip="Sort DESC" />
+</telerik:RadGrid>
+<telerik:RadComboBox runat="server" Skin="Telerik"></telerik:RadComboBox>
+<telerik:RadTextBox runat="server" Skin="Telerik"></telerik:RadTextBox>
+<telerik:radeditor runat="server" Skin="Telerik"></telerik:radeditor>
+<telerik:RadTreeView runat="server" Skin="Telerik"></telerik:RadTreeView>
+<telerik:RadFormDecorator runat="server" DecoratedControls="CheckBoxes,RadioButtons" Skin="Telerik"></telerik:RadFormDecorator>
+<telerik:RadPanelBar runat="server" Skin="Telerik"></telerik:RadPanelBar>
+<telerik:RadWindowManager runat="server" Skin="Telerik"></telerik:RadWindowManager>
+<telerik:RadPane   runat="server" Skin="Telerik"></telerik:RadPane>
+
+
