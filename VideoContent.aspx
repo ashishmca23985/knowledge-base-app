@@ -1,0 +1,124 @@
+﻿<%@ Page Language="C#" AutoEventWireup="true" CodeFile="VideoContent.aspx.cs" Inherits="Campaigns" %>
+
+<%@ Register TagPrefix="telerik" Namespace="Telerik.Web.UI" Assembly="Telerik.Web.UI" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Video Files</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">  
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">  
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>  
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>  
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.10.16/css/dataTables.bootstrap4.min.css" />  
+    <script src="https://cdn.datatables.net/1.10.16/js/jquery.dataTables.min.js" type="text/javascript"></script>  
+    <script src="https://cdn.datatables.net/1.10.16/js/dataTables.bootstrap4.min.js" type="text/javascript"></script>  
+</head>
+<telerik:RadCodeBlock ID="RadCodeBlock1" runat="server">
+
+    <script type="text/javascript" language="javascript">
+
+     
+    $(document).ready(function () {  
+        $("#GridView1").prepend($("<thead></thead>").append($(this).find("tr:first"))).dataTable();  
+    });  
+
+        
+    </script>
+
+
+
+</telerik:RadCodeBlock>
+<body>
+    <form id="Form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        
+        <telerik:RadAjaxLoadingPanel ID="RadAjaxLoadingPanel1" runat="server">
+            <img id="imgProgress" alt="Loading..." src="Images/loading.gif" />
+        </telerik:RadAjaxLoadingPanel>
+        <telerik:RadToolTipManager ID="RadToolTipManager1" HideEvent="ManualClose" Width="350"
+            Height="200" runat="server" EnableShadow="true" OnAjaxUpdate="OnAjaxUpdate" RelativeTo="Element"
+            Position="MiddleRight">
+        </telerik:RadToolTipManager>
+        <table width="100%" cellspacing="0">
+            <tr>
+                <td>
+                    <asp:Label ID="lblMessage" runat="server"></asp:Label>
+                </td>
+            </tr>
+           
+            <tr>
+                <td>
+                    &nbsp;</td>
+            </tr>
+           
+            <tr>
+                <td valign="middle">
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    Choose Video ( MP4 only ):
+                                <asp:FileUpload ID="FileUpload1" runat="server"  />
+
+                            &nbsp;&nbsp;&nbsp;
+                            <asp:Button ID="btnUpload"  runat="server" Text="Upload" OnClick="btnUpload_Click" />  
+                </td>
+            </tr>
+           
+           
+           
+            <tr>
+                <td valign="middle">
+                    &nbsp;</td>
+            </tr>
+            <tr>
+
+                             <td width="100%" class="auto-style1">
+                  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                           
+                                  <telerik:RadTextBox ID="txtContent"  OnTextChanged="txtContent_TextChanged" AutoPostBack="true" EmptyMessage="How can we help ?"
+                                Skin="Office2007" Width="800px" runat="server" CssClass="auto-style2">
+                            </telerik:RadTextBox>
+                                 <img src="Images/search1.gif" />
+
+                             </td>
+                        </tr>
+           
+           
+                <tr>
+                <td>
+                    <table id="Table1" runat="server" cellpadding="4" cellspacing="0">
+              
+                  
+              
+                       
+                    </table>
+                </td>
+            </tr>
+        </table>
+
+         <div class="container py-3">  
+         
+            <asp:Label ID="Label1" runat="server"></asp:Label>  
+            <asp:GridView ID="GridView1" ShowHeaderWhenEmpty="true" HeaderStyle-CssClass="bg-primary text-white" runat="server" AutoGenerateColumns="false" CssClass="table table-bordered">  
+                <EmptyDataTemplate>  
+                    <div class="text-center">No Data Found <strong> Upload New Video</strong></div>  
+                </EmptyDataTemplate>  
+                <Columns>  
+                    <asp:BoundField HeaderText="ID" DataField="ID" />  
+                    <asp:BoundField HeaderText="Name" DataField="Name" />  
+                    <asp:TemplateField HeaderText="Videos">  
+                        <ItemTemplate>  
+                            <video width="150" height="150" controls>  
+                                <source src='<%#Eval("Video_Path")%>' type="video/mp4" >  
+                            </video>  
+                        </ItemTemplate>  
+                    </asp:TemplateField>  
+                </Columns>  
+            </asp:GridView>  
+        </div>  
+      
+        <input type="hidden" id="hdnSelectedID" runat="server" value="0|" />
+
+
+    </form>
+</body>
+</html>

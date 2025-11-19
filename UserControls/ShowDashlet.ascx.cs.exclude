@@ -1,0 +1,189 @@
+﻿using System;
+using System.Data;
+using System.Web.UI;
+using System.Web.UI.WebControls;
+using System.Web.UI.HtmlControls;
+using Telerik.Web.UI;
+using Telerik.Charting;
+
+public partial class GalaxyDashlet : System.Web.UI.UserControl
+{
+    #region Public Properties
+    public string DockTag = "";
+    #endregion
+
+    #region Page Load
+    protected void Page_Load(object sender, EventArgs e)
+    {
+        lblMessage.Text = "";
+        divDashlet.Controls.Clear();
+        GetDashletData(DockTag);
+    }
+    #endregion
+
+    #region GetDashletData
+    public void GetDashletData(string DashletID)
+    {
+        try
+        {
+            if (Session["contact_id"] == null)
+            {
+                lblMessage.Text = "Session expired";
+                return;
+            }
+            string UserID = Convert.ToString(Session["contact_id"]);
+            string TimeZoneSpan = Convert.ToString(Session["TimeZoneTimeSpan"]);
+            DashBoardWS objDashBoard = new DashBoardWS();
+            
+            DataSet objDataSet = objDashBoard.FetchDashletDetails(DashletID, UserID, TimeZoneSpan);
+            //if (Convert.ToInt32(objDataSet.Tables["Response"].Rows[0]["ResultCode"]) == -1)
+            //{
+            //    LogMessage(objDataSet.Tables["Response"].Rows[0]["ResultString"].ToString(), 1);
+            //    return;
+            //}
+            if(objDataSet.Tables["Dashlet"].Rows.Count <= 0)
+            {
+                LogMessage("Dashlet not found", 1);
+                return;
+            }
+            string szType = Convert.ToString(objDataSet.Tables["Dashlet"].Rows[0]["dashlet_type"]);
+            if (objDataSet.Tables.Contains("Data") && szType == "List")
+                GenerateList(objDataSet.Tables["Data"]);
+            else if (szType == "Calendar")
+                GenerateCalendar();
+            else if (objDataSet.Tables.Contains("Data") && szType == "Chart")
+                GenerateChart(objDataSet.Tables["Data"]);
+            else if (objDataSet.Tables.Contains("Data") && szType == "Grid")
+                GenerateGrid(objDataSet.Tables["Data"]);
+            else
+                LogMessage("undefined dashlet type - " + szType, 0); 
+        }
+        catch (Exception ex)
+        {
+            LogMessage(ex.Message, 1);
+        }
+    }
+    #endregion
+
+    private void GenerateList(DataTable dtTable)
+    {
+        try
+        {
+            Table listTable = new Table();
+            string szTemp = "";
+            foreach (DataRow row in dtTable.Rows)
+            {
+                TableRow tr = new TableRow();
+                TableCell td = new TableCell();
+                HtmlAnchor aLink = new HtmlAnchor();
+
+                tr.Height = Unit.Pixel(20);
+                tr.ToolTip = row["item_tooltip"].ToString();
+                szTemp = "<img src='" + row["item_image_path"].ToString() + "' " +
+                         "border=0 />&nbsp;";
+
+                td.Text = szTemp;
+                td.Wrap = false;
+                tr.Cells.Add(td);
+
+                td = new TableCell();
+
+                szTemp = row["item_name"].ToString();
+                aLink.Title = szTemp;
+                aLink.InnerText = szTemp;
+
+                aLink.HRef = "javascript:OpenItem('" + row["item_url"].ToString() + "')";
+
+                td.Controls.Add(aLink);
+                td.Wrap = false;
+                tr.Cells.Add(td);
+                listTable.Rows.Add(tr);
+            }
+            divDashlet.Controls.Add(listTable);
+        }
+        catch (Exception ex)
+        {
+            LogMessage(ex.Message, 1);
+        }
+    }
+
+    private void GenerateCalendar()
+    {
+        try
+        {
+            RadCalendar calView = new RadCalendar();
+            Label lbllocaltime = new Label();
+            int TimeZoneSpan = Convert.ToInt32(Session["TimeZoneTimeSpan"]);
+            //calView.FocusedDate = 
+            calView.SelectedDate = DateTime.UtcNow.AddMinutes(TimeZoneSpan);
+            Table tbldisplaytime = new Table();
+            TableRow tr = new TableRow();
+            TableCell td = new TableCell();
+            td.Controls.Add(calView);
+            tr.Cells.Add(td);
+            td = new TableCell();
+            lbllocaltime.Style.Add("margin-left", "10px");
+            lbllocaltime.Style.Add("float", "right");
+            lbllocaltime.Text = "<div align='center' style='color:green;font-size:28px;'><fieldset ><legend><span style='color:red;'>Local Time</span></legend><div style='margin:10px'>" + DateTime.UtcNow.Add(new TimeSpan(0, TimeZoneSpan, 0)).ToShortTimeString() + "</div></fieldset></div>";
+            td.Controls.Add(lbllocaltime);
+            tr.Cells.Add(td);
+            tbldisplaytime.Rows.Add(tr);
+            divDashlet.Controls.Add(tbldisplaytime);
+        }
+        catch (Exception ex)
+        {
+            LogMessage(ex.Message, 1);
+        }
+    }
+
+    private void GenerateChart(DataTable dtTable)
+    {
+        try
+        {
+            RadChart chartView = new RadChart();
+            chartView.ChartTitle.Visible = false;
+            ChartSeries series = new ChartSeries("Series", ChartSeriesType.Pie);
+            string itemName;
+            foreach (DataRow row in dtTable.Rows)
+            {
+                itemName = Convert.ToString(row["item_name"]) + " " + Convert.ToString(row["item_value"]);
+                series.AddItem(Convert.ToDouble(row["item_value"]), itemName);
+            }
+            chartView.Legend.Visible =false;
+            chartView.Series.Add(series);
+            divDashlet.Controls.Add(chartView);
+        }
+        catch (Exception ex)
+        {
+            LogMessage(ex.Message, 1);
+        }
+    }
+
+    private void GenerateGrid(DataTable dtTable)
+    {
+        try
+        {
+            RadGrid grid = new RadGrid();
+            grid.GroupingEnabled = true;
+            grid.ShowGroupPanel = true;
+            grid.DataSource = dtTable;
+            grid.DataBind();
+            divDashlet.Controls.Add(grid);
+        }
+        catch (Exception ex)
+        {
+            LogMessage(ex.Message, 1);
+        }
+    }
+
+    #region LogMessage
+    void LogMessage(string Message, Int32 param)
+    {
+        lblMessage.Text = Message;
+        if (param == 1)
+            lblMessage.CssClass = "error";
+        else
+            lblMessage.CssClass = "success";
+    }
+    #endregion
+}
